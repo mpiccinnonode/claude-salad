@@ -3,7 +3,7 @@ import type { Engine } from 'claude-code/testing'
 import type { On } from 'claude-code'
 import { line } from './lines.ts'
 import { roll } from './bones.ts'
-import { titled } from './crew.ts'
+import { loversIn, titled } from './crew.ts'
 
 const BAND = { component: 'AbovePrompt', props: { hasSurvey: false, isWorking: false, maxRows: 10, bodyColumns: 80, scroll: { offset: 0, bodyRows: 10 }, view: {} } } as const
 const TURN = { reason: 'answer', answer: 'Fixed the bug.', durationMs: 10, isAborted: false, turnId: 't' } as const
@@ -1074,4 +1074,12 @@ test('sky: /buddy sky forces the garden day or night, or gives it back to the cl
   expect(await run('sky night')).toContain('stays night')
   expect(await run('sky auto')).toContain('follows the clock')
   expect(await run('sky dusk')).toContain('Usage')
+})
+
+test('love: siblings and parent with child never make a couple, whatever their relations say', async () => {
+  const m = (key: string, parents?: string[]) => ({ key, name: key, personality: '', bones: {} as never, parents, relations: { a: 'lover', b: 'lover', c: 'lover', d: 'lover' } })
+  expect(loversIn([m('a', ['p', 'q']), m('b', ['p', 'q'])])).toEqual([])
+  expect(loversIn([m('a', ['p', 'q']), m('b', ['q', 'r'])])).toEqual([])
+  expect(loversIn([m('p'), m('c', ['p', 'q'])])).toEqual([])
+  expect(loversIn([m('c', ['p', 'q']), m('d', ['r', 's'])]).length).toBe(1)
 })

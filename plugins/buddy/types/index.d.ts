@@ -11,7 +11,7 @@ export type Bones = {
   peak: StatName
 }
 // A buddy that is out: `key` is its slot in `born` ('' for the stand-in), `personality` already prompt text, `relations` what it is to others by their name's key.
-export type Member = { key: string; name: string; title?: string; personality: string; bones: Bones; relations?: Record<string, string> }
+export type Member = { key: string; name: string; title?: string; personality: string; bones: Bones; relations?: Record<string, string>; parents?: string[] }
 export type Quip = string | null
 // What is ready to spend: an egg, the names of the buddies out that can evolve, and the couples out with an egg of their own.
 export type Ready = { egg: boolean; glow: string[]; nests: [string, string][] }

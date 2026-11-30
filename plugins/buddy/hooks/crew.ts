@@ -291,7 +291,7 @@ export async function setCrew($: EngineInterface, keys: string[] | null) {
 
 export function memberOf(o: Ctx, e: Entry, born: Births): Member {
   const b = born[e.key]!
-  return { key: e.key, name: e.name, title: b.title?.[o.lang], personality: describe(e.personality ?? SOUL.personality), bones: { ...b.bones, species: e.species ?? b.bones.species }, ...(e.relations ? { relations: e.relations } : {}) }
+  return { key: e.key, name: e.name, title: b.title?.[o.lang], personality: describe(e.personality ?? SOUL.personality), bones: { ...b.bones, species: e.species ?? b.bones.species }, ...(e.relations ? { relations: e.relations } : {}), ...(b.parents ? { parents: b.parents } : {}) }
 }
 
 // Unknown names, eggs and repeats are skipped; with nobody left, the first one hatched comes out alone, and with nobody hatched, no one.
@@ -381,14 +381,15 @@ export async function evolveNow($: EngineInterface, o: Ctx, m: Member): Promise<
   // Only what came after the last evolution weighs on this one.
   const since = { pet: cared.pet - (was.cared?.pet ?? 0), poke: cared.poke - (was.cared?.poke ?? 0) }
   const grown = evolve(was.bones)
-  const mates = (await hatchCrew($, o)).filter(c => c.key !== m.key).map(c => ({ name: c.name, relation: m.relations?.[keyOf(c.name)] }))
+  const crew = await hatchCrew($, o)
+  const mates = crew.filter(c => c.key !== m.key).map(c => ({ name: c.name, relation: m.relations?.[keyOf(c.name)] }))
   const dreamt = await dreamOn($, m.name, m.personality, { ...grown, species: m.bones.species }, m.title, o.lang, mates, since)
   if (!dreamt) return w.noEvolve
   // Fresh read after Haiku, so an edit made meanwhile is kept.
   const now = await openBook($, o)
   if (now.error) return w.badFile(now.error)
   const souled = upsert(now.raw, m.name, { personality: dreamt.soul })
-  const rels = stillIn(now.friends, dreamt.relations)
+  const rels = stillIn(now.friends, unkin(m, crew, dreamt.relations))
   await writeBook($, now, Object.keys(rels).length ? withRelations(souled, m.name, rels) : souled)
   await Promise.all([$.store.set('born', { ...born, [m.key]: { ...was, bones: grown, cared, stage: (was.stage ?? 0) + 1, ats: Number(together[m.key] ?? 0), title: dreamt.title } }), driftedAt($, m.key, Number(together[m.key] ?? 0))])
   return undefined
@@ -420,7 +421,7 @@ export async function driftOne($: EngineInterface, o: Ctx, crew: Member[]) {
   if (!rels) return false
   // Fresh read after Haiku, so an edit made meanwhile is kept.
   const now = await openBook($, o)
-  const kept = now.error || !findFriend(now.friends, m.name) ? {} : stillIn(now.friends, rels)
+  const kept = now.error || !findFriend(now.friends, m.name) ? {} : stillIn(now.friends, unkin(m, out, rels))
   if (!Object.keys(kept).length) return false
   await writeBook($, now, withRelations(now.raw, m.name, kept))
   return true
@@ -450,8 +451,15 @@ const inPair = (k: string, key: string) => {
 }
 export function loversIn(crew: Member[]) {
   const loves = (a: Member, b: Member) => isLove(a.relations?.[keyOf(b.name)])
-  return crew.flatMap((a, i) => crew.slice(i + 1).filter(b => a.key && b.key && loves(a, b) && loves(b, a)).map(b => [a, b] as const))
+  return crew.flatMap((a, i) => crew.slice(i + 1).filter(b => a.key && b.key && !isKin(a, b) && loves(a, b) && loves(b, a)).map(b => [a, b] as const))
 }
+
+// Siblings (a parent in common) or parent and child: never a couple, whatever their relations say.
+export const isKin = (a: Member, b: Member) => !!(a.parents?.includes(b.key) || b.parents?.includes(a.key) || a.parents?.some(p => b.parents?.includes(p)))
+
+// `rels` without a love toward kin of `m` among `crew`.
+const unkin = (m: Member, crew: Member[], rels: Record<string, string>) =>
+  Object.fromEntries(Object.entries(rels).filter(([n, r]) => !(isLove(r) && crew.some(c => keyOf(c.name) === keyOf(n) && isKin(m, c)))))
 
 // The turns together of each couple when it last laid an egg.
 async function nestsOf($: EngineInterface) {

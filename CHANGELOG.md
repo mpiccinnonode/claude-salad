@@ -1,5 +1,9 @@
 # Changelog
 
+## buddy 0.20.2 → 0.20.3
+
+- fix(buddy): siblings, and a parent with its child, never become a couple: no eggs between them, and drift or evolution never writes a love between them
+
 ## buddy 0.20.1 → 0.20.2
 
 - fix(buddy): the band's and the garden's sprites stay whole on the desktop app, drawn as plain mono text there (a click on a sprite pets only on the terminal)

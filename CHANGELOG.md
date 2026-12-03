@@ -1,5 +1,10 @@
 # Changelog
 
+## review-then-dry 1.4.0 → 1.5.0
+
+- feat(review-then-dry): when a shared piece exists but differs from hand-written code, the reuse finding lists the differences and recommends extending it with backward-compatible options; the verifier no longer downgrades it for those differences and triage recommends Accept, not Skip
+- feat(review-then-dry): reusability and verification guidance is stack-agnostic (backend and any language, not only frontend components)
+
 ## buddy 0.20.2 → 0.20.3
 
 - fix(buddy): siblings, and a parent with its child, never become a couple: no eggs between them, and drift or evolution never writes a love between them

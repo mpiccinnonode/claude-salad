@@ -83,6 +83,8 @@ Follow /dry's flow, including its "Present the Report" step — show the agent's
 > "**/dry findings** — triage each before we write the unified spec (same Accept / Reject / Skip pattern as the lifecycled-code-review pass you just completed):
 > {list each finding}"
 
+When a /dry finding has a backward-compatible extension of an existing shared piece, recommend Accept (extend it) as `references/verify-findings.md` ("Extend the shared piece") describes, not Skip or Reject.
+
 Retain the /dry report and triage decisions in working memory.
 
 ### Step 2b — Run /perf-review on the same target files (only with `--perf`)

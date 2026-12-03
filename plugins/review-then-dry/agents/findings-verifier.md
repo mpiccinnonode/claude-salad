@@ -34,6 +34,8 @@ For each finding in the report:
    - **DOWNGRADED** — the issue exists but is overstated or misplaced: smaller scale, lower severity, narrower trigger, wrong location, or partly mitigated. Say what is true instead.
    - **NOT_FOUND** — the cited code does not exist, does not behave as claimed, or is fully mitigated. Say what you found instead.
 
+**Shared piece that differs from the hand-written one.** When a reuse finding points at an existing shared piece of any kind and in any stack (function, class, module, component, service, base class, middleware, query builder, script) that differs from the hand-written code (parameters, return shape, defaults, formatting, error handling, side effects, or UI details), the differences alone are not grounds for DOWNGRADED. Check instead whether each difference can become a parameter/option whose default leaves the shared piece's existing consumers unchanged (count them with `find_referencing_symbols` or Grep). If yes, CONFIRMED, with the differences and the options that cover them in the note. DOWNGRADED only for a difference no backward-compatible option can cover; name it.
+
 A verdict needs evidence: cite `file:line` of what you read. If you could not open or follow the code needed to judge, say so and use the most conservative verdict you can defend — never confirm on faith.
 
 ## Output Format
@@ -53,4 +55,5 @@ One row per finding, in the report's order, using the report's own titles. `{ver
 - **No new findings.** If you notice a problem the report did not list, ignore it — you verify, you do not review.
 - **No rewriting.** Do not edit files or propose fixes.
 - **No deference.** The report being detailed or confident is not evidence. A finding that sounds right but that you cannot find in the code is NOT_FOUND.
+- **"The swap changes the UI/output/behavior" is not a downgrade.** It is what the extension's options are for; see above.
 - **No inflation.** Do not upgrade a finding's severity; verdicts only hold or reduce it.

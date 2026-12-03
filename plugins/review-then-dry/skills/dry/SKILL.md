@@ -1,7 +1,7 @@
 ---
 name: dry
 description: |
-  Read-only audit of existing code for what can be extracted, shared, or deduplicated — it reports, it never rewrites. Use when the intent is "tell me what to pull out" or "where is the duplication", including when a file or template is simply too long and parts should become their own components (single-consumer extraction counts). Not for correctness review — that is lifecycled-code-review.
+  Read-only audit of existing code for what can be extracted, shared, or deduplicated — it reports, it never rewrites. Use when the intent is "tell me what to pull out" or "where is the duplication", including when a file, function, or template is simply too long and parts should become their own units (single-consumer extraction counts). Not for correctness review — that is lifecycled-code-review.
 allowed-tools:
   - Read
   - Bash
@@ -20,7 +20,7 @@ A thin, one-shot dispatcher around the `reusability-refactor-expert` agent. The 
 
 ## When this fires vs adjacent skills
 
-- **`/dry` (this skill):** "Find what to extract" — duplication, reuse candidates, single-consumer template extraction for readability. Read-only audit.
+- **`/dry` (this skill):** "Find what to extract" — duplication, reuse candidates, single-consumer extraction for readability (functions, modules, templates). Read-only audit.
 - **`/lifecycled-code-review`:** Full two-pass review (correctness + reuse + simplification + checklist). Use before PRs.
 - **code-simplifier:** In-place leanness (delete unused, inline single-use) with no extraction.
 - **code-architect:** Designs new architectures pre-implementation.

@@ -202,7 +202,7 @@ Missing patterns or standards deviations that degrade maintainability. For each:
 
 - `[tag]` — **Issue** — what is wrong and where
 - **Category** — standards violation / convention deviation / missing pattern
-- **Recommendation** — precise action, referencing the specific shared component, base class, store type, or mapping class to use
+- **Recommendation** — precise action, referencing the specific shared function, module, service, base class, component, or mapping class to use
 
 ### Minor Issues
 
@@ -244,7 +244,7 @@ After both review agents return (and, unless `--no-verify`, after the verificati
    - **Reject** — false positive (candidate for new suppression)
    - **Skip** — defer for later (neutral — no hit, no miss)
 
-   Unless `--no-verify`, mark findings the verifier returned as NOT_FOUND ("verifier: not found", recommend Reject) and show the verifier's note on DOWNGRADED ones; never auto-reject.
+   Unless `--no-verify`, mark findings the verifier returned as NOT_FOUND ("verifier: not found", recommend Reject) and show the verifier's note on DOWNGRADED ones; never auto-reject. A finding whose fix is a backward-compatible extension of an existing shared piece is recommended Accept (extend it), not Skip; see "Extend the shared piece" in that file.
 
    Triage starts only after step 1 is complete. If you are about to ask a triage question (AskUserQuestion or inline) and the full report has not yet appeared in your own reply, stop and do step 1 first — the user cannot make accept/reject calls from the compact labels of a triage question; they need the Impact/Fix/Rationale context that only the full report carries.
 

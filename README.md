@@ -7,7 +7,7 @@ Claude Code plugins by mpiccinnonode -- task triage, code review, and more.
 | Plugin | Version | Description |
 | --- | --- | --- |
 | [triage](plugins/triage/) | 1.2.3 | Advisory task classifier that routes tasks to the best available skill, agent, or MCP server |
-| [review-then-dry](plugins/review-then-dry/) | 1.4.0 | Chained code-review + reuse audit producing one unified findings spec. Node-only, Windows-portable |
+| [review-then-dry](plugins/review-then-dry/) | 1.5.0 | Chained code-review + reuse audit producing one unified findings spec. Node-only, Windows-portable |
 | [context-diet](plugins/context-diet/) | 0.2.0 | Mod that trims session-start context: hides chosen skills from the listing and, by default, strips the superpowers gatekeeper. Needs Claude Code >= 2.1.287 |
 | [done-gate](plugins/done-gate/) | 0.2.0 | Mod that flags (or blocks) a coding turn that edited sources without running the project's checks afterwards. Needs Claude Code >= 2.1.287 |
 | [buddy](plugins/buddy/) | 0.20.3 | Mod that brings back the /buddy companion: random buddies hatched from eggs you earn, each with its own species, rarity, stats and Haiku-written personality, animated above the prompt, reacting to your work, evolving with you over time. Needs Claude Code >= 2.1.299 |

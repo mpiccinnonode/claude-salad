@@ -1,5 +1,8 @@
 # review-then-dry plugin — dev notes
 
+**Core precept:** keep the reusability and findings-verification guidance stack-agnostic, covering
+backend and any language, not only frontend components. UI terms appear only as one case among others.
+
 Five-skill suite: `lifecycled-code-review`, `dry`, the `review-then-dry` orchestrator and the
 standalone `checklist-lifecycle` (backported from personal `~/.claude` skills), plus `perf-review`
 (written here).
@@ -8,8 +11,8 @@ standalone `checklist-lifecycle` (backported from personal `~/.claude` skills), 
   `agents/reusability-refactor-expert.md` (dispatched by `dry`), and
   `agents/performance-reviewer.md` (dispatched by `perf-review`). These are the dispatch
   targets the skills reference by `subagent_type`; they MUST ship with the plugin or the
-  skills fail to dispatch on a fresh install. The first two are backported 1:1 from personal
-  `~/.claude/agents`; `performance-reviewer` is new.
+  skills fail to dispatch on a fresh install. The first two were backported from personal
+  `~/.claude/agents` (`reusability-refactor-expert` has since been made stack-agnostic); `performance-reviewer` is new.
 - `perf-review` mirrors `dry` (thin dispatcher, shared `get-review-targets.mjs`, verbatim report,
   read-only). The orchestrator runs it only with `--perf`, as Step 2b after `dry`, and strips the
   flag before passing arguments on. Findings carry `Source: perf-review` in the unified spec.
@@ -19,6 +22,9 @@ standalone `checklist-lifecycle` (backported from personal `~/.claude` skills), 
   Verdicts CONFIRMED / DOWNGRADED / NOT_FOUND are shown in a table after the unedited report and
   steer triage (NOT_FOUND → recommend Reject, never auto-reject). The orchestrator verifies per
   pass, not the merged report. `checklist-lifecycle` has no findings, so no flag there.
+  A shared piece that differs from hand-written code is a reuse finding with an "extend it
+  with backward-compatible options" fix: the verifier does not downgrade it for UI or behavior differences,
+  and triage recommends Accept, not Skip ("Extend the shared piece" in `verify-findings.md`).
 - Skill bodies: `skills/*/SKILL.md`. In-plugin paths use quoted `"${CLAUDE_PLUGIN_ROOT}"`.
 - Helper scripts: Node only, no shell/jq/python/yq. Each has a fixed argv signature + stdout
   contract in its header, ported 1:1 from a POSIX `.sh` original.

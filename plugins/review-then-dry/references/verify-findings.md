@@ -33,6 +33,8 @@ Only the skills with a triage loop (`/lifecycled-code-review`, `/review-then-dry
 - **DOWNGRADED:** list it with the verifier's note, so the user triages the corrected claim.
 - **CONFIRMED:** no change.
 
+**Extend the shared piece.** For a reuse finding where a shared piece of any kind and in any stack (function, class, module, component, service, base class, middleware, query builder, script) exists but differs from the hand-written code, in behavior or in UI, and a backward-compatible extension covers the differences (new parameters/options whose defaults leave existing consumers unchanged), the recommended option is **Accept — extend the shared piece**, never Skip or Reject. Name the options in the triage line (e.g. "extend `paginate()` with an optional `cursor` param, 9 callers unchanged" or "extend `form-array-wrapper` with `addLabel` + `compact`, 12 consumers unchanged"). Recommend otherwise only when the finding or verifier names a difference no such option can cover.
+
 An accepted finding carries its verdict into the findings spec as `**Verification:** {Confirmed | Downgraded — note}`. Omit the line when verification did not run.
 
 ## Cost and limits
